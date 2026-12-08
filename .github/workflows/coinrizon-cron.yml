@@ -19,4 +19,4 @@ jobs:
       - name: Trigger Coinrizon cron tick
         env:
           CRON_KEY: ${{ secrets.CRON_KEY }}
-        run: node cron/tg_cron.mjs
+        run: node tg_cron.mjs
