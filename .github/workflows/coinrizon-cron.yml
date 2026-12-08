@@ -1,0 +1,22 @@
+name: coinrizon-tg-cron
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: coinrizon-tg-cron
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Trigger Coinrizon cron tick
+        env:
+          CRON_KEY: ${{ secrets.CRON_KEY }}
+        run: node cron/tg_cron.mjs
